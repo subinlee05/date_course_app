@@ -13,7 +13,7 @@ st.set_page_config(
 # =========================
 # 첫 화면
 # =========================
-st.title("💗 데이트 코스 추천 테스트")
+st.title("💗 데이트 코스 추천 테스트 💗")
 st.write("오늘의 체력, 분위기, 장소, 예산에 따라 어울리는 데이트 코스를 추천해드립니다.")
 
 st.info("학번: 2025404015 / 이름: 이수빈")
@@ -44,7 +44,7 @@ if not st.session_state["logged_in"]:
     if st.button("로그인"):
         if user_id == "student" and user_pw == "1234":
             st.session_state["logged_in"] = True
-            st.success("로그인 성공! 퀴즈를 시작할 수 있습니다.")
+            st.success("로그인 성공! 테스트를 시작할 수 있습니다.")
             st.rerun()
         else:
             st.error("아이디 또는 비밀번호가 올바르지 않습니다.")
@@ -63,12 +63,12 @@ else:
 
     q1 = st.radio(
         "Q1. 오늘 체력 상태는 어떤가요?",
-        ["편하게 쉬기", "적당히 이동"]
+        ["편하게 쉬고 싶어요", "적당히 이동하며 활동하고 싶어요"]
     )
 
     q2 = st.radio(
         "Q2. 오늘 원하는 데이트 분위기는?",
-        ["편안함", "감성/특별"]
+        ["편안", "감성/특별"]
     )
 
     q3 = st.radio(
@@ -78,14 +78,14 @@ else:
 
     q4 = st.radio(
         "Q4. 데이트 예산은 어느 정도인가요?",
-        ["가성비", "특별 예산"]
+        ["가성비로 즐기고 싶어요", "조금 더 투자해서 특별하게 즐기고 싶어요"]
     )
 
     # 선택지를 코드 숫자로 변환
-    q1_code = "1" if q1 == "편하게 쉬기" else "2"
-    q2_code = "1" if q2 == "편안함" else "2"
+    q1_code = "1" if q1 == "편하게 쉬고 싶어요" else "2"
+    q2_code = "1" if q2 == "편안" else "2"
     q3_code = "1" if q3 == "실내" else "2"
-    q4_code = "1" if q4 == "가성비" else "2"
+    q4_code = "1" if q4 == "가성비로 즐기고 싶어요" else "2"
 
     result_code = f"{q1_code}-{q2_code}-{q3_code}-{q4_code}"
 
@@ -103,7 +103,7 @@ else:
             st.subheader("💌 오늘의 데이트 추천 결과")
 
             st.write(
-                f"당신은 **[{q1}], [{q2}], [{q3}], [{q4}]** 를 선택했습니다."
+                f"**당신의 선택 : [오늘 체력은 {q1}], [{q2}]한 분위기에서 [{q3}] 데이트가 좋아요, 예산은 [{q4}]**"
             )
 
             st.markdown("---")
@@ -113,15 +113,14 @@ else:
             st.success(result_row["course"])
 
             st.caption(f"선택 조합 코드: {result_code}")
+                # =========================
+                #전체 결과표 보기
+                #=========================
+            st.markdown("---")
+            with st.expander("전체 16가지 결과 보기"):
+                df = load_date_results()
+                st.dataframe(df)
+            
 
         else:
             st.error("해당 조합의 결과를 찾을 수 없습니다. CSV 파일을 확인해주세요.")
-
-    # =========================
-    # 전체 결과표 보기
-    # =========================
-    st.markdown("---")
-
-    with st.expander("전체 16가지 결과 보기"):
-        df = load_date_results()
-        st.dataframe(df)
